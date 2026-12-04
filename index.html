@@ -81,6 +81,7 @@ body.is-in .menubar{opacity:1;transform:none}
 .menubar b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--burg);margin-right:.45rem;transform:rotate(45deg)}
 .menubar button{background:none;border:0;padding:.2rem .1rem;cursor:pointer;color:var(--ink)}
 .menubar button:hover{color:var(--pb)}
+.menubar .radar-launch{font-weight:700;color:var(--burg);white-space:nowrap}
 .menubar .sp{flex:1}
 .menubar .clock{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 .icons{position:fixed;z-index:4;top:calc(var(--bar) + env(safe-area-inset-top,0px) + 2.2vh);bottom:calc(var(--dockh) + env(safe-area-inset-bottom,0px) + 2vh);left:var(--gutter);right:var(--gutter);pointer-events:none;opacity:0;transition:opacity .6s .35s}
@@ -312,7 +313,9 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
   .icol{position:static;display:contents}
   .app{width:100%;padding:.3rem}
   .app__sub{display:none}
-  .menubar .mi{display:none}
+  .menubar{gap:.6rem}
+  .menubar .mi,.menubar .clock{display:none}
+  .hello__btns{flex-wrap:wrap}
   .dock button,.dock a{width:44px;height:44px}
   .dock svg{width:24px;height:24px}
   .win{left:0!important;top:calc(var(--bar) + env(safe-area-inset-top,0px))!important;width:100vw!important;height:calc(100% - var(--bar) - var(--dockh) - 1rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;border-radius:0 0 14px 14px;border:0}
@@ -375,7 +378,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
   <button class="mi" type="button" data-open="research">Research</button>
   <button class="mi" type="button" data-open="contact">Contact</button>
   <span class="sp"></span>
-  <button type="button" data-open="highlights">Projects</button><button type="button" data-open="radar" style="font-weight:700;color:#7a1f30">◉ Threat radar</button>
+  <button type="button" data-open="highlights">Projects</button>
+  <button class="radar-launch" type="button" data-open="radar">Threat Radar</button>
   <span class="clock" id="clock"></span>
 </header>
 
@@ -414,7 +418,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
   <div class="hello__body">
     <h1 id="helloH">The investigator who builds.</h1>
 <p>Software engineering · Cybersecurity · AI research<br>Arizona State University · MSCS · 2027</p>
-<div class="hello__btns"><button class="pill pill--main" type="button" id="helloYes">Explore workstation</button><button class="pill" type="button" id="helloNo">Project highlights</button><button class="pill" type="button" id="helloRadar">Threat radar · demo</button></div>
+<div class="hello__btns"><button class="pill pill--main" type="button" id="helloYes">Explore workstation</button><button class="pill" type="button" id="helloNo">Project highlights</button><button class="pill" type="button" id="helloRadar">Try Threat Radar</button></div>
 </div></div>
 
 <!-- ================= app content templates ================= -->
@@ -443,11 +447,10 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 
 <template id="doc-1">
 <p class="sheet__k">about.app</p><h2>The investigator who builds.</h2>
-<p class="lead">I’m Mansi, an MS Computer Science (Cybersecurity) student at Arizona State University. I build software, investigate failures, and research trustworthy systems.</p>
-<p>My path from finance to ethical hacking became personal after an account compromise and a card-skimming incident. Recovering my money taught me to follow evidence, question assumptions, and build systems worth trusting.</p>
-<h3>What I do</h3><ul class="list"><li><b>Software engineering</b><span>Applications, data pipelines, cloud automation and AI.</span></li><li><b>Cybersecurity</b><span>Digital forensics, incident response and secure systems.</span></li></ul>
-<p><b>ASU · MSCS · December 2027</b> — seeking Summer 2027 software and security engineering internships.</p>
-<div class="hello__btns"><button class="pill pill--main" type="button" data-open="highlights">Explore my work</button><button class="pill" type="button" data-open="radar">Threat radar</button><button class="pill" type="button" data-open="research">Research</button></div>
+<p class="lead">I’m Mansi, an MS Computer Science (Cybersecurity) student at Arizona State University. I build data pipelines, cloud automation, and tools for digital forensics.</p>
+<p>A roommate introduced me to ethical hacking while I was studying finance. After my account was compromised and my card was skimmed, tracing the transactions and recovering my money made cybersecurity personal.</p>
+<p>I’m seeking Summer 2027 internships in software or security engineering and will graduate in December 2027.</p>
+<div class="hello__btns"><button class="pill pill--main" type="button" data-open="highlights">Explore my work</button><button class="pill" type="button" data-open="cases">Work an investigation</button><button class="pill" type="button" data-open="research">Research</button></div>
 <details><summary>Beyond the terminal</summary><p>Fast cars, archery, horse riding, LEGO, art, dancing, music and investment strategies.</p></details>
 <p><b>Build thoughtfully. Test rigorously. Secure by design.</b></p>
 </template>
@@ -488,9 +491,9 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 </template>
 <template id="doc-4">
   <p class="sheet__k">experience.app</p><h2>Experience</h2>
-  <h3>Internships</h3>
+  <h3>Research and internships</h3>
   <ul class="list">
-    <li><b>Graduate Research Assistant · AI Security · Arizona State University</b><span>2025 – present · with Prof. Gail-Joon Ahn</span>
+    <li><b>AI Security Research Collaboration · Arizona State University</b><span>October 2026 – present · with Prof. Gail-Joon Ahn</span>
       <ul class="exp-pts">
         <li>Graduate research on the security and trustworthiness of AI and machine-learning systems.</li>
       </ul>
@@ -891,7 +894,11 @@ function updFrost(now) {
   if (str !== maskStr) { clearStage.style.webkitMaskImage = str; clearStage.style.maskImage = str; maskStr = str; }
 }
 const hello = $('#hello');
-setTimeout(() => { hello.hidden = false; requestAnimationFrame(() => hello.classList.add('is-on')); $('#helloYes').focus({ preventScroll: true }); }, RM ? 0 : 1500);
+function showWelcome() {
+  hello.hidden = false;
+  requestAnimationFrame(() => hello.classList.add('is-on'));
+  $('#helloYes').focus({ preventScroll: true });
+}
 function enter(then) {
   if (clearAnim || entered) return;
   hello.classList.remove('is-on'); setTimeout(() => hello.hidden = true, 450);
@@ -1580,6 +1587,11 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+if (location.hash === '#threat-radar') {
+  openApp('radar');
+} else {
+  setTimeout(showWelcome, RM ? 0 : 1500);
+}
 })();
 </script>
 <div id="resumeOverlay" class="resume-ov" aria-hidden="true">
