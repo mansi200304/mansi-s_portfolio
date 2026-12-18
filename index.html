@@ -353,6 +353,16 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 .resume-ov__doc a{color:#7a1f30}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:10000;background:#2a0f16;color:#f3ecdf;padding:10px 18px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.guide{position:fixed;left:0;right:0;top:calc(var(--bar) + env(safe-area-inset-top,0px));z-index:150;display:none;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.38rem var(--gutter);background:rgba(243,236,223,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem}
+body.is-in .guide:not(.is-dismissed){display:flex}
+.guide__lbl{color:var(--muted);margin-right:.2rem}
+.guide__step{display:inline-flex;align-items:center;gap:.4rem;background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:.26rem .66rem;cursor:pointer;color:var(--ink);font:inherit}
+.guide__step:hover{border-color:var(--burg);color:var(--burg)}
+.guide__step i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--burg);color:#fff4f0;font-style:normal;font-size:.62rem}
+.guide__x{margin-left:auto;background:none;border:0;cursor:pointer;color:var(--muted);font-size:1.1rem;line-height:1;padding:.1rem .34rem}
+.guide__x:hover{color:var(--burg)}
+@media (max-width:760px){.guide__lbl{display:none}.guide{font-size:.66rem;gap:.35rem}}
 </style>
 </head>
 <body data-frame="center">
@@ -382,6 +392,14 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
   <button class="radar-launch" type="button" data-open="radar">Threat Radar</button>
   <span class="clock" id="clock"></span>
 </header>
+<nav class="guide" id="guide" aria-label="Suggested path">
+  <span class="guide__lbl">New here? Follow the path</span>
+  <button class="guide__step" type="button" data-open="about"><i>1</i> About</button>
+  <button class="guide__step" type="button" data-open="labs"><i>2</i> Flagship labs</button>
+  <button class="guide__step" type="button" data-open="research"><i>3</i> Research</button>
+  <button class="guide__step" type="button" data-open="builds"><i>4</i> Hackathons</button>
+  <button class="guide__x" type="button" id="guideX" aria-label="Dismiss">&times;</button>
+</nav>
 
 <main>
   <h1 class="sr">Mansi Ganga Nayak, security engineer</h1>
@@ -456,15 +474,24 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 </template>
 <template id="doc-2">
   <p class="sheet__k">labs.app</p><h2>Flagship labs</h2>
-  <p>Two security tools I built from scratch. Both run entirely in your browser, so nothing you test them with ever leaves your device. Written the Amazon way: press release first.</p>
+  <p>Three tools I built end to end. Each runs entirely in your browser, so nothing you test ever leaves your device. Written the Amazon way — the problem first, then the build, then the result.</p>
   <div class="pr"><h4>TriageLens · Digital forensics</h4><p class="hl">Analysts can now triage a suspicious file in seconds, without uploading it anywhere.</p>
-    <p>Drop in any file and TriageLens hashes it (SHA-256 and SHA-1), identifies its true type from its magic bytes, flags extensions that lie about the content, scores its Shannon entropy for signs of packing or encryption, and shows a hex view and the readable strings inside. It's a SOC analyst's first five minutes with a suspicious file, automated.</p>
+    <p><b>The problem.</b> When a possibly-malicious file turns up, an analyst has to know what it really is, fast — and dropping it into an online scanner can tip off an attacker or leak sensitive data.</p>
+    <p><b>What it does.</b> Drop in any file and TriageLens hashes it (SHA-256 and SHA-1), identifies its true type from its magic bytes, flags extensions that lie about the content, scores Shannon entropy for signs of packing or encryption, and shows a hex view and the readable strings inside.</p>
+    <p><b>The hard part.</b> Everything runs client-side on the streamed bytes through the Web Crypto API, so even large files are triaged in the tab and never leave the device.</p>
+    <p><b>Impact.</b> Collapses a manual, tool-hopping first pass into one drag-and-drop, and keeps evidence on the analyst's own machine. <b>My role:</b> sole designer and engineer.</p>
     <div class="row"><button class="pill pill--main" type="button" data-open="triage">Try TriageLens live</button></div></div>
   <div class="pr"><h4>IAMSentry · AWS cloud security</h4><p class="hl">Teams can now catch dangerous AWS permissions before an attacker finds them.</p>
-    <p>Paste an IAM policy and IAMSentry flags wildcard grants, public and cross-account exposure, destructive actions without MFA, data-exfiltration and defense-evasion actions, and 30 privilege-escalation patterns, including permission pairs that are only dangerous together. Then it scores the policy's least-privilege posture. Same category of tool as Cloudsplaining and Parliament.</p>
+    <p><b>The problem.</b> Over-permissioned IAM policies are one of the most common ways a single leaked key becomes a full account takeover — and they are easy to ship by accident and hard to catch by eye.</p>
+    <p><b>What it does.</b> Paste an IAM policy and IAMSentry flags wildcard grants, public and cross-account exposure, destructive actions without MFA, data-exfiltration and defense-evasion actions, and 30 privilege-escalation patterns — including permission pairs that are only dangerous together — then scores the policy's least-privilege posture 0–100.</p>
+    <p><b>The hard part.</b> Modelling escalation as combinations, not just single actions, and compiling AWS action wildcards to regex so matching is exact — all in the browser, with zero credentials and zero API calls.</p>
+    <p><b>Impact.</b> Puts a Cloudsplaining / Parliament–class review in anyone's hands in seconds, before a policy ever reaches production. <b>My role:</b> sole designer and engineer.</p>
     <div class="row"><button class="pill pill--main" type="button" data-open="iam">Try IAMSentry live</button></div></div>
   <div class="pr"><h4>NYC Taxi Flow Explorer · Data engineering</h4>
-    <p>An interactive map of Bronx taxi trips with a hands-on data quality investigation. Trace a rejected trip, fix its missing drop-off zone, and replay it without creating a duplicate.</p>
+    <p><b>The problem.</b> Real data pipelines live or die on data quality, but "we dropped the bad rows" hides what was lost and why. I wanted rejection and recovery to be something you can see and act on.</p>
+    <p><b>What it does.</b> An interactive map of Bronx taxi trips where you trace a rejected trip, fix its missing drop-off zone, and replay it — and the pipeline accepts the correction without creating a duplicate.</p>
+    <p><b>The hard part.</b> Idempotent replay: re-ingesting a fixed record has to update, not double-count — the same correctness problem real ingestion systems face.</p>
+    <p><b>Impact.</b> Turns an abstract "data quality" talking point into a hands-on demonstration of validation, lineage and safe reprocessing. <b>My role:</b> sole designer and engineer.</p>
     <div class="row">
       <a class="pill pill--main" href="https://mansi200304.github.io/nyc-taxi-flow-explorer/" target="_blank" rel="noopener">Live Demo</a>
       <a class="pill" href="https://github.com/mansi200304/nyc-taxi-flow-explorer" target="_blank" rel="noopener">GitHub</a>
@@ -661,7 +688,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 
     <div class="demo fd" id="fdDemo">
       <div class="demo__h"><b>Fraud detector &mdash; BankSim ensemble</b><span class="demo__tag">CSE 573 · class repo</span></div>
-      <p class="sub">I built three of the ensemble's detectors. Each returns 0&ndash;1 per transaction; here they score a live stream and vote. <a class="go" href="https://github.com/jlbraun/CSE573_BankSim_FraudDetection" target="_blank" rel="noopener">repo ↗</a></p>
+      <p class="sub"><b>Goal:</b> catch fraud the moment a transaction lands, without a labelled example of every pattern. I built three of the ensemble's detectors. Each returns 0&ndash;1 per transaction; here they score a live stream and vote. <a class="go" href="https://github.com/jlbraun/CSE573_BankSim_FraudDetection" target="_blank" rel="noopener">repo ↗</a></p>
       <div class="aucs"><span class="auc">Category Risk <b>AUC 0.98</b></span><span class="auc">Category Novelty <b>AUC 0.86</b></span><span class="auc">Time Gap <b>AUC 0.67</b></span></div>
       <table><thead><tr><th>Customer</th><th>Category</th><th class="num">Amt</th><th class="num">Gap</th><th>Risk</th><th>Novelty</th><th>Time&nbsp;Gap</th><th>Verdict</th></tr></thead><tbody id="fdBody"></tbody></table>
       <div style="margin-top:.6rem"><button class="btn" id="fdRun">&#9654; Score stream</button> <button class="btn ghost" id="fdReset">Reset</button> <span id="fdStat" class="sub" style="margin-left:.5rem;color:var(--muted)"></span></div>
@@ -669,14 +696,14 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--burg)}
 
     <div class="demo ss" id="ssDemo">
       <div class="demo__h"><b>Sinkronized &mdash; where Arizona is sinking</b><span class="demo__tag">NASA Space Apps 2026 · NISAR</span></div>
-      <p class="sub">My piece was the interactive map &amp; engineering. Ten years of Sentinel-1 radar + NISAR's first year, five study areas. Click one. <a class="go" href="https://sinkronized.vercel.app/web/" target="_blank" rel="noopener">live site ↗</a> · <a class="go" href="https://github.com/mansi200304/NASA-Hackathon" target="_blank" rel="noopener">repo ↗</a></p>
+      <p class="sub"><b>Goal:</b> show where Arizona is sinking, and how fast, so the risk is legible to non-experts. My piece was the interactive map &amp; engineering. Ten years of Sentinel-1 radar + NISAR's first year, five study areas. Click one. <a class="go" href="https://sinkronized.vercel.app/web/" target="_blank" rel="noopener">live site ↗</a> · <a class="go" href="https://github.com/mansi200304/NASA-Hackathon" target="_blank" rel="noopener">repo ↗</a></p>
       <div class="ss__grid" id="ssGrid"></div>
       <div class="ss__detail" id="ssDetail">Click a study area to see its rate and what lies beneath. Rates are line-of-sight; negative means sinking.</div>
     </div>
 
     <div class="demo ob" id="obDemo">
       <div class="demo__h"><b>Orbit &mdash; two agents negotiate a study time</b><span class="demo__tag">Cubbie Hackathon · DevHacks ASU</span></div>
-      <p class="sub">Multiplayer coordination for the Cubbie assistant: each friend's agent checks its own calendar and they settle on a time through a relay &mdash; asking each student only once. <a class="go" href="https://orbit-cubbie.vercel.app" target="_blank" rel="noopener">live site ↗</a> · <a class="go" href="https://github.com/Manavpatel06/Orbit" target="_blank" rel="noopener">repo ↗</a></p>
+      <p class="sub"><b>Goal:</b> let friends' assistants agree on a study time without anyone exposing their full calendar. Multiplayer coordination for the Cubbie assistant: each friend's agent checks its own calendar and they settle on a time through a relay &mdash; asking each student only once. <a class="go" href="https://orbit-cubbie.vercel.app" target="_blank" rel="noopener">live site ↗</a> · <a class="go" href="https://github.com/Manavpatel06/Orbit" target="_blank" rel="noopener">repo ↗</a></p>
       <div class="ob__log" id="obLog"></div>
       <button class="btn" id="obPlay">&#9654; Watch them negotiate</button>
     </div>
@@ -912,7 +939,7 @@ function finishEnter() {
   const then = clearAnim && clearAnim.then; clearAnim = null;
   if (then) setTimeout(then, RM ? 0 : 500);
 }
-$('#helloYes').addEventListener('click', () => enter());
+$('#helloYes').addEventListener('click', () => enter(() => openApp('about')));
 $('#helloNo').addEventListener('click', () => enter(() => openApp('highlights')));
 $('#helloRadar').addEventListener('click', () => enter(() => openApp('radar')));
 hello.addEventListener('keydown', e => { if (e.key === 'Tab') { const a = $('#helloYes'), b = $('#helloRadar'); if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); } else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); } } });
@@ -1603,5 +1630,6 @@ if (location.hash === '#threat-radar') {
   <div id="resumeDoc" class="resume-ov__doc" tabindex="0"></div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>(function(){var g=document.getElementById('guide');if(!g)return;try{if(localStorage.getItem('guideDismissed'))g.classList.add('is-dismissed');}catch(e){}function hide(){g.classList.add('is-dismissed');try{localStorage.setItem('guideDismissed','1');}catch(e){}}var x=document.getElementById('guideX');if(x)x.addEventListener('click',hide);g.querySelectorAll('.guide__step').forEach(function(b){b.addEventListener('click',hide);});})();</script>
 </body>
 </html>
